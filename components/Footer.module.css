@@ -1,0 +1,15 @@
+.footer {
+  padding: var(--space-2xl) 0;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.footer__text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer__name {
+  color: var(--text-secondary);
+  font-weight: 500;
+}

@@ -1,0 +1,135 @@
+.details {
+  position: relative;
+}
+
+.details__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Accordion Item */
+.accordion {
+  background: var(--bg-accordion);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.accordion:hover {
+  border-color: var(--border-color-hover);
+}
+
+.accordion--open {
+  box-shadow: var(--shadow-glow);
+  border-color: var(--border-color-hover);
+}
+
+.accordion__header {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-xl);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.accordion__color-bar {
+  width: 4px;
+  min-height: 40px;
+  height: 100%;
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.accordion__content-header {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.accordion__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.accordion__summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.accordion__chevron {
+  color: var(--text-muted);
+  transition: transform var(--transition-base);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.accordion__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* Accordion Body */
+.accordion__body {
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  max-height: 0;
+  opacity: 0;
+}
+
+.accordion__body--open {
+  max-height: 800px;
+  opacity: 1;
+}
+
+.accordion__body-inner {
+  padding: 0 var(--space-xl) var(--space-xl);
+  padding-left: calc(var(--space-xl) + 4px + var(--space-md));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.accordion__detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.accordion__detail-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+}
+
+.accordion__detail-text {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .accordion__header {
+    padding: var(--space-lg);
+  }
+
+  .accordion__body-inner {
+    padding: 0 var(--space-lg) var(--space-lg);
+    padding-left: calc(var(--space-lg) + 4px + var(--space-md));
+  }
+
+  .accordion__title {
+    font-size: 1.05rem;
+  }
+}
