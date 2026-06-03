@@ -129,11 +129,6 @@ export default function Hero() {
           </div>
         </AnimateOnScroll>
       </div>
-
-      <div className={styles["hero__scroll-indicator"]}>
-        <div className={styles["hero__scroll-mouse"]}></div>
-        <span>Scroll</span>
-      </div>
     </section>
   );
 }

@@ -2,6 +2,7 @@
 import { Server, Layout, Shield, Zap } from "lucide-react";
 import { technologies, capabilities } from "@/data/data";
 import AnimateOnScroll from "./AnimateOnScroll";
+import { TechIcon } from "./TechIcons";
 import styles from "./TechStack.module.css";
 
 const iconMap = {
@@ -30,9 +31,12 @@ export default function TechStack() {
       <div className={styles["tech__marquee-wrapper"]}>
         <div className={styles.tech__marquee}>
           {marqueeItems.map((tech, index) => (
-            <div key={`${tech}-${index}`} className={styles["tech__marquee-item"]}>
-              <span className={styles["tech__marquee-dot"]}></span>
-              {tech}
+            <div
+              key={`${tech}-${index}`}
+              className={styles["tech__marquee-item"]}
+              title={tech}
+            >
+              <TechIcon name={tech} size={32} className={styles.tech__icon} />
             </div>
           ))}
         </div>

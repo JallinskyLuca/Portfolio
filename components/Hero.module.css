@@ -89,43 +89,6 @@
   flex-wrap: wrap;
   margin-top: var(--space-sm);
 }
-
-.hero__scroll-indicator {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  animation: float 3s ease-in-out infinite;
-  z-index: 1;
-}
-
-.hero__scroll-mouse {
-  width: 24px;
-  height: 38px;
-  border-radius: 12px;
-  border: 2px solid var(--text-muted);
-  position: relative;
-}
-
-.hero__scroll-mouse::after {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--text-muted);
-  animation: float 2s ease-in-out infinite;
-}
-
 /* Profile Image */
 .hero__image-wrapper {
   position: relative;
@@ -213,9 +176,5 @@
 
   .hero__ctas .btn {
     width: 100%;
-  }
-
-  .hero__scroll-indicator {
-    display: none;
   }
 }

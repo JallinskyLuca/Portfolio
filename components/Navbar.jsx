@@ -9,7 +9,6 @@ const sections = [
   { id: "hero", label: "Inicio" },
   { id: "tech", label: "Tecnologías" },
   { id: "projects", label: "Proyectos" },
-  { id: "details", label: "Detalles" },
   { id: "contact", label: "Contacto" },
 ];
 
@@ -58,19 +57,9 @@ export default function Navbar() {
         <div className={styles.navbar__actions}>
           {mounted && (
             <button
-              className={styles.navbar__theme_toggle || styles["navbar__theme-toggle"]}
+              className={styles["navbar__theme-toggle"]}
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              style={{
-                width: 38,
-                height: 38,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: "var(--radius-md)",
-                transition: "all var(--transition-fast)",
-                color: "var(--text-secondary)",
-              }}
             >
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>

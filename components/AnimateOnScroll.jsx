@@ -1,5 +1,4 @@
 "use client";
-import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export default function AnimateOnScroll({
@@ -10,24 +9,6 @@ export default function AnimateOnScroll({
   once = true,
   className = "",
 }) {
-  const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          if (once) observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [once]);
-
   const animations = {
     "fade-up": {
       hidden: { opacity: 0, y: 40 },
@@ -55,10 +36,10 @@ export default function AnimateOnScroll({
 
   return (
     <motion.div
-      ref={ref}
       className={className}
       initial="hidden"
-      animate={isVisible ? "visible" : "hidden"}
+      whileInView="visible"
+      viewport={{ once, margin: "0px 0px -50px 0px" }}
       variants={config}
       transition={{
         duration,
@@ -70,3 +51,4 @@ export default function AnimateOnScroll({
     </motion.div>
   );
 }
+
