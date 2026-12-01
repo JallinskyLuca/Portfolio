@@ -29,7 +29,7 @@ npm run build
 - `data/aiWorkflows.js` y `data/ragDemo.js`: ejemplos de IA. RAG es una simulación local sin llamadas a modelos.
 - `public/images/projects`: capturas optimizadas para la web.
 - `reference`: originales conservados solo en el equipo de trabajo, fuera de `public` y excluidos de Git. No forman parte del repositorio publicado.
-- `public/cv-luca-jallinsky.pdf`: CV descargable, conservado por indicación del titular y pendiente de su actualización.
+- `public/cv-luca-jallinsky.pdf`: CV descargable actualizado con el archivo `Luca_Jallinsky_CV_FullStack_IA.pdf` suministrado por el titular.
 
 ## Desplegar en Vercel
 

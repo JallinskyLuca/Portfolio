@@ -33,7 +33,7 @@ La publicación se prepara como un commit limpio basado en main remoto, sin subi
 
 ## Enlaces y contenido confirmados
 
-El titular corrigió Instagram y correo, indicó usar inicialmente el dominio gratuito de Vercel y autorizó conservar el CV actual hasta que lo actualice. Los proyectos sin enlaces suministrados mantienen URL y código privados. Se conservan los casos y capturas ya aportados para el portfolio, conforme a su aclaración; no se agregan repositorios de clientes.
+El titular corrigió Instagram y correo e indicó usar inicialmente el dominio gratuito de Vercel. El CV descargable se actualizó posteriormente con `Luca_Jallinsky_CV_FullStack_IA.pdf`, suministrado por el titular; se verificó que la copia coincide con ese archivo. Los proyectos sin enlaces suministrados mantienen URL y código privados. Se conservan los casos y capturas ya aportados para el portfolio, conforme a su aclaración; no se agregan repositorios de clientes.
 
 | Destino | Estado |
 | --- | --- |
