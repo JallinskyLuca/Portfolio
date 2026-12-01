@@ -7,23 +7,19 @@ export function useTheme() {
 
   useEffect(() => {
     setMounted(true);
-    const stored = localStorage.getItem("portfolio-theme");
-    if (stored) {
-      setTheme(stored);
-      document.documentElement.setAttribute("data-theme", stored);
-    } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initial = prefersDark ? "dark" : "light";
-      setTheme(initial);
-      document.documentElement.setAttribute("data-theme", initial);
-    }
+    let stored;
+    try { stored = localStorage.getItem("portfolio-theme"); } catch { /* Storage can be blocked. */ }
+    const initial = stored === "dark" || stored === "light" ? stored
+      : window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    setTheme(initial);
+    document.documentElement.setAttribute("data-theme", initial);
   }, []);
 
   const toggleTheme = useCallback(() => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("portfolio-theme", next);
+    try { localStorage.setItem("portfolio-theme", next); } catch { /* Keep the in-memory preference. */ }
   }, [theme]);
 
   return { theme, toggleTheme, mounted };

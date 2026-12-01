@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio de Luca Jallinsky
 
-## Getting Started
+Portfolio bilingüe con casos de estudio, galerías y una demostración interactiva de RAG.
 
-First, run the development server:
+## Desarrollo y verificación
 
-```bash
+Requiere Node.js 24 y npm. Las versiones reproducibles están en `package-lock.json`.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Antes de subir cambios:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```sh
+npm audit --audit-level=moderate
+npm test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm run start` sirve la compilación de producción. GitHub Actions ejecuta auditoría, pruebas y compilación en cada push y pull request.
 
-## Learn More
+## Contenido
 
-To learn more about Next.js, take a look at the following resources:
+- `data/data.js`: contactos, redes, repositorio, CV, trayectoria y caso Franci.
+- `data/clientProjects.js`: proyectos, enlaces y galerías. Mantener `link: null` cuando no hay URL pública autorizada; no usar `#` como sustituto.
+- `data/translations.js`: textos en español e inglés.
+- `data/aiWorkflows.js` y `data/ragDemo.js`: ejemplos de IA. RAG es una simulación local sin llamadas a modelos.
+- `public/images/projects`: capturas optimizadas para la web.
+- `reference`: originales conservados solo en el equipo de trabajo, fuera de `public` y excluidos de Git. No forman parte del repositorio publicado.
+- `public/cv-luca-jallinsky.pdf`: CV descargable, conservado por indicación del titular y pendiente de su actualización.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Desplegar en Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Importar el repositorio con preset **Next.js**, directorio raíz, Node.js **24.x**, instalación `npm ci`, compilación `npm run build` y directorio de salida automático. No configurar `out` ni exportación estática.
 
-## Deploy on Vercel
+No se necesita base de datos, SMTP ni claves de modelos. Los contactos abren WhatsApp, LinkedIn o el cliente de correo. La antigua API `/api/contact` responde **410**, sin leer ni guardar mensajes.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Al principio se usa el dominio gratuito estable de Vercel mediante `VERCEL_PROJECT_PRODUCTION_URL`. Cuando exista un dominio propio confirmado, definir `SITE_URL=https://dominio-confirmado` y volver a desplegar. Usar solo un origen HTTPS, sin ruta, credenciales, consulta ni fragmento. Ver `.env.example`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Las vistas previas y compilaciones sin dominio configurado llevan `noindex`; sitemap, robots y metadatos usan el mismo origen. `noindex` no restringe el acceso a un sitio privado.
+
+Ver [docs/PREPUBLICACION.md](docs/PREPUBLICACION.md) para evidencias, alcance de la auditoría y comprobaciones de publicación.

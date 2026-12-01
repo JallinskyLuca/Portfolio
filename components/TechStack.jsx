@@ -1,75 +1,34 @@
 "use client";
-import { Server, Layout, Shield, Zap } from "lucide-react";
-import { technologies, capabilities } from "@/data/data";
-import AnimateOnScroll from "./AnimateOnScroll";
-import { TechIcon } from "./TechIcons";
+
+import { Database, Layout, Server, Zap } from "lucide-react";
+import { useI18n } from "@/context/I18nProvider";
 import styles from "./TechStack.module.css";
 
-const iconMap = {
-  Server: Server,
-  Layout: Layout,
-  Shield: Shield,
-  Zap: Zap,
-};
+const capabilities = [
+  { key: "interfaces", icon: Layout, tools: ["React", "Next.js", "Astro", "TypeScript"], project: "franci-metalurgica", name: "Franci Metalúrgica" },
+  { key: "backend", icon: Server, tools: ["Node.js", "Express", "JWT", "Mercado Pago"], project: "geb-hardware", name: "GEB Hardware" },
+  { key: "data", icon: Database, tools: ["PostgreSQL", "MongoDB", "Supabase"], project: "sofia-pino", name: "Sofía Pino Studio" },
+  { key: "integrations", icon: Zap, tools: ["APIs", "n8n", "RAG", "LangChain"], project: "geb", name: "GEB Soluciones Digitales" },
+];
 
 export default function TechStack() {
-  // Duplicate the list for seamless infinite scroll
-  const marqueeItems = [...technologies, ...technologies];
-
+  const { t } = useI18n();
   return (
-    <section className={`section ${styles.tech}`} id="tech">
+    <section className={`section ${styles.section}`} id="tech" aria-labelledby="tech-title">
       <div className="container">
-        <AnimateOnScroll animation="fade-up">
-          <h2 className="section__title">Capacidades Técnicas</h2>
-          <p className="section__subtitle">
-            Tecnologías que domino y aplico en producción
-          </p>
-        </AnimateOnScroll>
-      </div>
-
-      {/* Tech Marquee */}
-      <div className={styles["tech__marquee-wrapper"]}>
-        <div className={styles.tech__marquee}>
-          {marqueeItems.map((tech, index) => (
-            <div
-              key={`${tech}-${index}`}
-              className={styles["tech__marquee-item"]}
-              title={tech}
-            >
-              <TechIcon name={tech} size={32} className={styles.tech__icon} />
-            </div>
+        <header className={styles.heading}><h2 id="tech-title">{t("v11.tech.title")}</h2><p>{t("v11.tech.intro")}</p></header>
+        <div className={styles.grid}>
+          {capabilities.map(({ key, icon: Icon, tools, project, name }) => (
+            <article key={key} className={styles.capability}>
+              <Icon size={25} aria-hidden="true" />
+              <div>
+                <h3>{t(`v11.tech.${key}.title`)}</h3>
+                <p>{t(`v11.tech.${key}.description`)}</p>
+                <ul aria-label={t("projectModal.techStack")}>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+                <a href={`?project=${project}#projects`}>{t("v11.tech.example")} {name}</a>
+              </div>
+            </article>
           ))}
-        </div>
-      </div>
-
-      <div className="container">
-        <AnimateOnScroll animation="fade-up" delay={0.1}>
-          <h3 className={styles["tech__section-label"]}>
-            ¿Qué aporto a tu equipo?
-          </h3>
-        </AnimateOnScroll>
-
-        <div className={styles.tech__grid}>
-          {capabilities.map((cap, index) => {
-            const IconComp = iconMap[cap.icon] || Server;
-            return (
-              <AnimateOnScroll
-                key={cap.title}
-                animation="fade-up"
-                delay={0.1 + index * 0.1}
-              >
-                <div className={`card ${styles.tech__card}`}>
-                  <div className={styles["tech__card-icon"]}>
-                    <IconComp size={24} />
-                  </div>
-                  <h4 className={styles["tech__card-title"]}>{cap.title}</h4>
-                  <p className={styles["tech__card-description"]}>
-                    {cap.description}
-                  </p>
-                </div>
-              </AnimateOnScroll>
-            );
-          })}
         </div>
       </div>
     </section>

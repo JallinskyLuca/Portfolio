@@ -4,6 +4,30 @@
   text-align: center;
 }
 
+.footer__social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.footer__social_link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-base), opacity var(--transition-base);
+  opacity: 0.7;
+}
+
+.footer__social_link:hover {
+  transform: scale(1.2);
+  opacity: 1;
+}
+
 .footer__text {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -12,4 +36,16 @@
 .footer__name {
   color: var(--text-secondary);
   font-weight: 500;
+}
+
+.footer__repo {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border-color);
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+.footer__repo:hover {
+  color: var(--accent-primary);
 }

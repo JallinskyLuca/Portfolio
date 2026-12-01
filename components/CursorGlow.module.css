@@ -1,0 +1,11 @@
+.glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(600px at var(--cursor-x, 0px) var(--cursor-y, 0px), var(--accent-glow), transparent 80%);
+}
+
+@media (max-width: 767px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .glow { display: none; }
+}

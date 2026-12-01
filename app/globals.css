@@ -14,6 +14,7 @@
   --bg-card: rgba(15, 15, 25, 0.8);
   --bg-card-hover: rgba(25, 25, 40, 0.9);
   --bg-navbar: rgba(5, 5, 5, 0.75);
+  --bg-navbar-mobile: rgba(5, 5, 5, 0.95);
   --bg-accordion: rgba(12, 12, 20, 0.9);
 
   --text-primary: #f0f0f5;
@@ -76,6 +77,7 @@
   --bg-card: rgba(255, 255, 255, 0.9);
   --bg-card-hover: rgba(245, 247, 255, 1);
   --bg-navbar: rgba(248, 249, 252, 0.85);
+  --bg-navbar-mobile: rgba(248, 249, 252, 0.98);
   --bg-accordion: rgba(255, 255, 255, 0.95);
 
   --text-primary: #111827;
@@ -383,3 +385,38 @@ button {
     --container-padding: 1rem;
   }
 }
+
+/* --- Focus Visible --- */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg::after,
+  .hero__title span,
+  .badge__dot,
+  [class*="animate"],
+  [class*="Animate"] {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-motion] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --- Scrollbar width for Firefox --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+#projects, #tech, #process, #timeline { scroll-margin-top: 5rem; }
+.skip-link { position: fixed; top: -100px; left: 1rem; z-index: 20000; background: var(--bg-secondary); color: var(--text-primary); border: 2px solid var(--accent-primary); padding: .75rem 1rem; border-radius: .4rem; }
+.skip-link:focus { top: 1rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

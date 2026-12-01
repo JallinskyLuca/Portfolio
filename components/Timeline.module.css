@@ -1,0 +1,154 @@
+.timeline {
+  position: relative;
+}
+
+.timeline__inner {
+  position: relative;
+  padding: var(--space-2xl) 0;
+}
+
+/* Vertical line — left side */
+.timeline__inner::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-primary);
+  opacity: 0.25;
+}
+
+.timeline__item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  position: relative;
+  margin-bottom: var(--space-2xl);
+  padding-left: 80px;
+}
+
+.timeline__item:last-child {
+  margin-bottom: 0;
+}
+
+/* Both sides use same layout now — single column */
+.timeline__item--left,
+.timeline__item--right {
+  flex-direction: row;
+}
+
+/* Horizontal connector from line to card */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: 50px;
+  top: 24px;
+  width: 28px;
+  height: 1px;
+  background: var(--accent-primary);
+  opacity: 0.15;
+}
+
+/* ---------- Card ---------- */
+.timeline__card {
+  width: 100%;
+  position: relative;
+  transition: all var(--transition-base);
+}
+
+.timeline__card:hover {
+  transform: translateY(-2px);
+}
+
+.timeline__card::after {
+  display: none;
+}
+
+/* ---------- Node (circle on the vertical line) ---------- */
+.timeline__node {
+  position: absolute;
+  left: 32px;
+  top: 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 3px solid var(--bg-primary);
+  z-index: 2;
+  transition: all var(--transition-base);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+  flex-shrink: 0;
+}
+
+.timeline__node:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 20px var(--accent-glow-strong);
+}
+
+/* ---------- Card Content ---------- */
+.timeline__year {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-glow);
+  color: var(--accent-primary);
+  margin-bottom: var(--space-md);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  letter-spacing: -0.01em;
+}
+
+.timeline__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-bottom: var(--space-xs);
+}
+
+.timeline__organization {
+  font-size: 0.88rem;
+  color: var(--accent-primary);
+  font-weight: 500;
+  margin-bottom: var(--space-md);
+}
+
+.timeline__description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.timeline__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ============================================
+   RESPONSIVE — <768px
+   More compact for mobile
+   ============================================ */
+@media (max-width: 768px) {
+  .timeline__inner::before {
+    left: 20px;
+  }
+
+  .timeline__item,
+  .timeline__item--left,
+  .timeline__item--right {
+    padding-left: 50px;
+  }
+
+  .timeline__item::before {
+    left: 30px;
+    width: 18px;
+  }
+
+  .timeline__node {
+    left: 12px;
+  }
+}

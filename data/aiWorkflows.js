@@ -1,0 +1,51 @@
+export const aiWorkflows = [
+  {
+    id: "tests",
+    label: { es: "Generar tests", en: "Generate tests" },
+    context: { es: "Una función calcula el precio final de una compra con descuentos.", en: "A function calculates a purchase total with discounts." },
+    instruction: { es: "Proponé casos normales y límite. Cubrí montos vacíos, descuentos inválidos y redondeo. Explicá qué comportamiento verifica cada test.", en: "Propose normal and edge cases. Cover missing amounts, invalid discounts, and rounding. Explain the behavior each test verifies." },
+    validation: { es: "Ejecuto las pruebas y compruebo que detecten fallos de comportamiento.", en: "I run the tests and check that they catch behavioral failures." },
+  },
+  {
+    id: "review",
+    label: { es: "Revisar código", en: "Review code" },
+    context: { es: "Un cambio modifica el acceso al panel de administración.", en: "A change updates access to an admin dashboard." },
+    instruction: { es: "Revisá el diff y sus llamadas. Buscá fallos de autorización y regresiones. Para cada hallazgo, indicá el escenario que lo activa.", en: "Review the diff and its callers. Look for authorization issues and regressions. For each finding, describe a triggering scenario." },
+    validation: { es: "Reproduzco los hallazgos y verifico los permisos de cada rol.", en: "I reproduce findings and verify permissions for each role." },
+  },
+  {
+    id: "documentation",
+    label: { es: "Documentar", en: "Document" },
+    context: { es: "Una API de reservas necesita una guía para quien la integre.", en: "A booking API needs a guide for its consumers." },
+    instruction: { es: "Usá las rutas y validaciones del código. Documentá entradas, respuestas y errores con ejemplos. Señalá cualquier dato que falte.", en: "Use the code’s routes and validation. Document inputs, responses, and errors with examples. Flag missing information." },
+    validation: { es: "Contrasto los ejemplos con la API y reviso que describan el comportamiento actual.", en: "I check examples against the API and confirm they describe current behavior." },
+  },
+  {
+    id: "migration",
+    label: { es: "Migrar código", en: "Migrate code" },
+    context: { es: "Un módulo antiguo necesita actualizarse y tiene varias dependencias.", en: "A legacy module needs an update and has multiple dependencies." },
+    instruction: { es: "Identificá contratos y consumidores. Proponé una migración por etapas, conservando entradas y salidas. Marcá las incompatibilidades.", en: "Identify contracts and consumers. Propose a staged migration preserving inputs and outputs. Flag incompatibilities." },
+    validation: { es: "Comparo el comportamiento antes y después con los mismos datos de prueba.", en: "I compare behavior before and after using the same test data." },
+  },
+  {
+    id: "explanation",
+    label: { es: "Entender código", en: "Understand code" },
+    context: { es: "Necesito intervenir en un módulo que recibe y procesa pagos.", en: "I need to work on a module that receives and processes payments." },
+    instruction: { es: "Seguí el recorrido desde la entrada hasta la persistencia. Explicá dependencias y efectos secundarios con referencias al código.", en: "Trace the flow from input to persistence. Explain dependencies and side effects with code references." },
+    validation: { es: "Recorro las funciones involucradas y verifico que la explicación coincida con su ejecución.", en: "I trace the functions involved and verify the explanation matches execution." },
+  },
+  {
+    id: "prototyping",
+    label: { es: "Prototipar", en: "Prototype" },
+    context: { es: "Quiero probar cómo un cliente elegiría un turno desde el celular.", en: "I want to test how a customer would book an appointment on mobile." },
+    instruction: { es: "Construí el recorrido mínimo de selección y confirmación. Incluí estados vacíos y de error, y usá datos de ejemplo identificados.", en: "Build a minimal selection and confirmation flow. Include empty and error states, and clearly identified sample data." },
+    validation: { es: "Pruebo el recorrido completo, el uso con teclado y la adaptación a celular.", en: "I test the full flow, keyboard navigation, and mobile layout." },
+  },
+  {
+    id: "debugging",
+    label: { es: "Depurar errores", en: "Debug issues" },
+    context: { es: "Una reserva falla de forma intermitente y tengo logs del error.", en: "A booking fails intermittently and I have error logs." },
+    instruction: { es: "Analizá los logs y el código relacionado. Separá hechos de hipótesis. Proponé una reproducción y el cambio mínimo para corregir la causa.", en: "Analyze the logs and related code. Separate facts from hypotheses. Propose a reproduction and a minimal fix for the cause." },
+    validation: { es: "Reproduzco el fallo, aplico la corrección y vuelvo a probar el escenario.", en: "I reproduce the failure, apply the fix, and retest the scenario." },
+  },
+];

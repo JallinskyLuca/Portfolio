@@ -32,6 +32,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# Local agent metadata and audit scratch files
+/.atl/
+/reference/
+/openspec/
+/CV JallinskyLuca.pdf
 
 # vercel
 .vercel

@@ -1,54 +1,59 @@
 "use client";
-import { useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
+import { useI18n } from "@/context/I18nProvider";
 import styles from "./Navbar.module.css";
 
-const sections = [
-  { id: "hero", label: "Inicio" },
-  { id: "tech", label: "Tecnologías" },
-  { id: "projects", label: "Proyectos" },
-  { id: "contact", label: "Contacto" },
-];
+const sectionIds = ["hero", "projects", "ai", "tech", "process", "timeline", "contact"];
+
+const navKeys = {
+  hero: "navbar.home",
+  tech: "navbar.tech",
+  projects: "navbar.projects",
+  ai: "navbar.ai",
+  timeline: "navbar.timeline",
+  contact: "navbar.contact",
+  process: "v11.process.nav",
+};
 
 export default function Navbar() {
   const { theme, toggleTheme, mounted } = useTheme();
-  const activeSection = useScrollSpy(
-    sections.map((s) => s.id),
-    80
-  );
+  const { locale, setLocale, t } = useI18n();
+  const activeSection = useScrollSpy(sectionIds, 80);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const scrollTo = useCallback((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-      setMobileOpen(false);
+  const toggleRef = useRef(null);
+  useEffect(() => {
+    function closeOnEscape(event) {
+      if (event.key === "Escape" && mobileOpen) {
+        setMobileOpen(false);
+        toggleRef.current?.focus();
+      }
     }
-  }, []);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [mobileOpen]);
 
   return (
     <nav className={styles.navbar} id="navbar">
       <div className={styles.navbar__container}>
         {/* Logo */}
-        <div className={styles.navbar__logo} onClick={() => scrollTo("hero")}>
+        <a href="#hero" className={styles.navbar__logo} aria-label={t("navbar.home")}>
           <span>&lt;</span>Dev<span> /&gt;</span>
-        </div>
+        </a>
 
         {/* Desktop Links */}
         <div className={styles.navbar__links}>
-          {sections.map((section) => (
+          {sectionIds.map((id) => (
             <a
-              key={section.id}
+              key={id}
               className={`${styles.navbar__link} ${
-                activeSection === section.id ? styles["navbar__link--active"] : ""
+                activeSection === id ? styles["navbar__link--active"] : ""
               }`}
-              onClick={() => scrollTo(section.id)}
-              role="button"
-              tabIndex={0}
+              href={`#${id}`}
             >
-              {section.label}
+              {t(navKeys[id])}
             </a>
           ))}
         </div>
@@ -65,11 +70,25 @@ export default function Navbar() {
             </button>
           )}
 
+          {/* Language toggle */}
+          {mounted && (
+            <button
+              className={styles["navbar__toggle"]}
+              onClick={() => setLocale(locale === "es" ? "en" : "es")}
+              aria-label={locale === "es" ? t("navbar.toggleLabelEs") : t("navbar.toggleLabelEn")}
+            >
+              {locale === "es" ? "EN" : "ES"}
+            </button>
+          )}
+
           {/* Mobile toggle */}
           <button
             className={styles["navbar__mobile-btn"]}
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            ref={toggleRef}
+            aria-label={t("v11.menu")}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -78,21 +97,22 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
+        id="mobile-navigation"
+        hidden={!mobileOpen}
         className={`${styles["navbar__mobile-menu"]} ${
           mobileOpen ? styles["navbar__mobile-menu--open"] : ""
         }`}
       >
-        {sections.map((section) => (
+        {sectionIds.map((id) => (
           <a
-            key={section.id}
+            key={id}
             className={`${styles["navbar__mobile-link"]} ${
-              activeSection === section.id ? styles["navbar__mobile-link--active"] : ""
+              activeSection === id ? styles["navbar__mobile-link--active"] : ""
             }`}
-            onClick={() => scrollTo(section.id)}
-            role="button"
-            tabIndex={0}
+            href={`#${id}`}
+            onClick={() => setMobileOpen(false)}
           >
-            {section.label}
+            {t(navKeys[id])}
           </a>
         ))}
       </div>

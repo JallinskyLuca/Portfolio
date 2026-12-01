@@ -1,0 +1,10 @@
+.atl
+.git
+.env*
+!.env.example
+reference
+tests
+openspec
+docs
+CV JallinskyLuca.pdf
+coverage

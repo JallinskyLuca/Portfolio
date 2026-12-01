@@ -1,0 +1,199 @@
+/* Terminal page — full screen */
+.terminal-page {
+  min-height: 100vh;
+  background: #0a0a0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-family: "Courier New", "Fira Code", monospace;
+}
+
+.terminal-window {
+  width: 100%;
+  max-width: 900px;
+  background: #0d1117;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  background: #161b22;
+  border-bottom: 1px solid #21262d;
+}
+
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminal-dot--red {
+  background: #ff5f57;
+}
+
+.terminal-dot--yellow {
+  background: #ffbd2e;
+}
+
+.terminal-dot--green {
+  background: #28c840;
+}
+
+.terminal-title {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: #8b949e;
+  font-family: "Courier New", monospace;
+}
+
+.terminal-body {
+  padding: 1.25rem;
+  min-height: 400px;
+  max-height: 70vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  cursor: text;
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: #21262d;
+  border-radius: 3px;
+}
+
+.terminal-line {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.terminal-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+
+.terminal-prompt-text {
+  color: #22c55e;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Input wrapper — holds the actual input + cursor */
+.terminal-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.terminal-input {
+  flex: none;
+  width: auto;
+  min-width: 1ch;
+  max-width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: transparent;
+  text-shadow: 0 0 0 #e2e8f0;
+  font-family: "Courier New", "Fira Code", monospace;
+  font-size: 0.88rem;
+  caret-color: transparent;
+  padding: 0;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.terminal-input::placeholder {
+  color: transparent;
+}
+
+/* Block cursor — blinking solid rectangle */
+.terminal-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.2em;
+  background: #22c55e;
+  animation: blink-cursor 1s step-end infinite;
+  flex-shrink: 0;
+  margin-left: 0;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink-cursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Output color classes */
+.terminal-output--green {
+  color: #22c55e;
+}
+
+.terminal-output--white {
+  color: #e2e8f0;
+}
+
+.terminal-output--red {
+  color: #ef4444;
+}
+
+.terminal-output--yellow {
+  color: #facc15;
+}
+
+.terminal-output--blue {
+  color: #60a5fa;
+}
+
+.terminal-output--dim {
+  color: #8b949e;
+}
+
+.terminal-banner {
+  color: #22c55e;
+  font-weight: normal;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .terminal-body {
+    min-height: 300px;
+    max-height: 80vh;
+    padding: 1rem;
+    font-size: 0.8rem;
+  }
+
+  .terminal-line,
+  .terminal-prompt-text,
+  .terminal-input {
+    font-size: 0.8rem;
+  }
+}

@@ -1,47 +1,31 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+import styles from "./CursorGlow.module.css";
 
 export default function CursorGlow() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isMobile, setIsMobile] = useState(true);
+  const glowRef = useRef(null);
 
   useEffect(() => {
-    // Detectar si es mobile para no mostrar el efecto
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    const handleMouseMove = (e) => {
-      if (!isMobile) {
-        setPosition({ x: e.clientX, y: e.clientY });
-      }
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
+    const media = window.matchMedia("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let frame = null;
+    let x = 0, y = 0;
+    function move(event) {
+      if (!media.matches) return;
+      x = event.clientX;
+      y = event.clientY;
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        glowRef.current?.style.setProperty("--cursor-x", `${x}px`);
+        glowRef.current?.style.setProperty("--cursor-y", `${y}px`);
+        frame = null;
+      });
+    }
+    window.addEventListener("mousemove", move, { passive: true });
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("resize", checkMobile);
+      window.removeEventListener("mousemove", move);
+      if (frame !== null) cancelAnimationFrame(frame);
     };
-  }, [isMobile]);
+  }, []);
 
-  if (isMobile) return null;
-
-  return (
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100vw",
-        height: "100vh",
-        pointerEvents: "none",
-        zIndex: 9999,
-        background: `radial-gradient(600px at ${position.x}px ${position.y}px, var(--accent-glow), transparent 80%)`,
-        transition: "background 0.05s linear",
-      }}
-    />
-  );
+  return <div ref={glowRef} className={styles.glow} aria-hidden="true" />;
 }

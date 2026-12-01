@@ -1,0 +1,31 @@
+.button {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--accent-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+  transition: background var(--transition-fast);
+}
+
+.button:hover {
+  background: var(--accent-primary-hover);
+}
+
+@media (max-width: 768px) {
+  .button {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 40px;
+    height: 40px;
+  }
+}
